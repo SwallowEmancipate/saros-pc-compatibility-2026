@@ -1,0 +1,200 @@
+<Window x:Class="SarosPC.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Saros PC Compatibility Layer"
+        Height="760" Width="1080"
+        Background="#10151A"
+        Foreground="#E6EAEE"
+        FontFamily="Segoe UI"
+        WindowStartupLocation="CenterScreen"
+        Loaded="Window_Loaded">
+
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="26" />
+        </Grid.RowDefinitions>
+
+        <TabControl x:Name="MainTabControl"
+                    Grid.Row="0"
+                    SelectionChanged="MainTabControl_SelectionChanged">
+
+            <TabItem Header="Configuration">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="54" />
+                        <RowDefinition Height="54" />
+                        <RowDefinition Height="54" />
+                        <RowDefinition Height="60" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="26" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal">
+                        <TextBlock Text="Game folder:"
+                                   Width="110"
+                                   VerticalAlignment="Center" />
+                        <TextBox x:Name="GamePathTextBox"
+                                 Width="640"
+                                 Margin="0,0,12,0"
+                                 VerticalContentAlignment="Center" />
+                        <Button x:Name="BrowseButton"
+                                Content="Browse..."
+                                Width="130"
+                                Click="BrowseButton_Click" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal">
+                        <TextBlock Text="Preset:"
+                                   Width="110"
+                                   VerticalAlignment="Center" />
+                        <ComboBox x:Name="PresetComboBox"
+                                  Width="200"
+                                  Margin="0,0,12,0"
+                                  SelectionChanged="PresetComboBox_SelectionChanged" />
+                        <Button x:Name="ApplyPresetButton"
+                                Content="Apply preset"
+                                Width="140"
+                                Margin="0,0,16,0"
+                                Click="ApplyPresetButton_Click" />
+                        <TextBlock x:Name="PresetDetailsTextBlock"
+                                   VerticalAlignment="Center"
+                                   MaxWidth="470"
+                                   TextWrapping="Wrap"
+                                   Opacity="0.75"
+                                   Text="Select a preset to see the values." />
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="2" Orientation="Horizontal">
+                        <TextBlock Text="Controller:"
+                                   Width="110"
+                                   VerticalAlignment="Center" />
+                        <ComboBox x:Name="ControllerComboBox"
+                                  Width="260"
+                                  Margin="0,0,12,0"
+                                  SelectionChanged="ControllerComboBox_SelectionChanged" />
+                        <Button x:Name="DetectControllersButton"
+                                Content="Detect controllers"
+                                Width="160"
+                                Margin="0,0,16,0"
+                                Click="DetectControllersButton_Click" />
+                        <TextBlock x:Name="ControllerStatusTextBlock"
+                                   VerticalAlignment="Center"
+                                   Opacity="0.75"
+                                   Text="No controller selected." />
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="3" Orientation="Horizontal">
+                        <Button x:Name="LaunchButton"
+                                Content="Launch Saros"
+                                Width="190"
+                                Height="40"
+                                FontSize="15"
+                                FontWeight="SemiBold"
+                                Click="LaunchButton_Click" />
+                        <TextBlock x:Name="LaunchHintTextBlock"
+                                   Margin="16,0,0,0"
+                                   VerticalAlignment="Center"
+                                   Width="700"
+                                   TextWrapping="Wrap"
+                                   Opacity="0.7"
+                                   Text="The launcher starts the executable from the selected folder. The console translation pipeline is a documented stub." />
+                    </StackPanel>
+
+                    <TextBox x:Name="LogTextBox"
+                             Grid.Row="4"
+                             IsReadOnly="True"
+                             AcceptsReturn="True"
+                             TextWrapping="Wrap"
+                             VerticalScrollBarVisibility="Visible"
+                             FontFamily="Consolas"
+                             FontSize="12"
+                             Background="#0B0F13"
+                             Foreground="#C9D2DA"
+                             BorderBrush="#2A3540"
+                             Margin="0,8,0,0" />
+
+                    <TextBlock Grid.Row="5"
+                               Text="The layer stores settings and a status log only. It ships no game files."
+                               FontSize="11"
+                               Opacity="0.55"
+                               VerticalAlignment="Center" />
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Status">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="34" />
+                        <RowDefinition Height="34" />
+                        <RowDefinition Height="34" />
+                        <RowDefinition Height="44" />
+                        <RowDefinition Height="30" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal">
+                        <TextBlock Text="Connection:"
+                                   Width="155"
+                                   VerticalAlignment="Center" />
+                        <TextBlock x:Name="ConnectionStatusTextBlock"
+                                   VerticalAlignment="Center"
+                                   FontWeight="SemiBold"
+                                   Text="Not initialized." />
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal">
+                        <TextBlock Text="Active preset:"
+                                   Width="155"
+                                   VerticalAlignment="Center" />
+                        <TextBlock x:Name="ActivePresetTextBlock"
+                                   VerticalAlignment="Center"
+                                   Text="None" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="2" Orientation="Horizontal">
+                        <TextBlock Text="Controller mapping:"
+                                   Width="155"
+                                   VerticalAlignment="Center" />
+                        <TextBlock x:Name="ActiveControllerTextBlock"
+                                   VerticalAlignment="Center"
+                                   Text="None" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="3" Orientation="Horizontal">
+                        <TextBlock Text="Last message:"
+                                   Width="155"
+                                   VerticalAlignment="Center" />
+                        <TextBlock x:Name="LastMessageTextBlock"
+                                   Width="820"
+                                   VerticalAlignment="Center"
+                                   TextWrapping="Wrap"
+                                   Text="Layer is not initialized." />
+                    </StackPanel>
+
+                    <TextBlock Grid.Row="4"
+                               Text="Translation pipeline (stubs):"
+                               FontWeight="SemiBold"
+                               VerticalAlignment="Center" />
+
+                    <TextBox x:Name="TranslationStatusTextBox"
+                             Grid.Row="5"
+                             IsReadOnly="True"
+                             AcceptsReturn="True"
+                             TextWrapping="Wrap"
+                             VerticalScrollBarVisibility="Visible"
+                             FontFamily="Consolas"
+                             FontSize="12"
+                             Background="#0B0F13"
+                             Foreground="#C9D2DA"
+                             BorderBrush="#2A3540" />
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+
+        <TextBlock Grid.Row="1"
+                   Text="Read-only launcher · no game content is distributed with this repository"
+                   Opacity="0.55" />
+    </Grid>
+</Window>

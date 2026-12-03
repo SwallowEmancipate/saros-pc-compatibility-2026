@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>SarosPC</RootNamespace>
+    <AssemblyName>SarosPC</AssemblyName>
+    <Authors>SarosPC Contributors</Authors>
+    <Company>SarosPC Contributors</Company>
+    <Version>1.0.0</Version>
+    <Description>Read-only compatibility layer for Saros on Windows: launcher, performance presets and controller profiles.</Description>
+  </PropertyGroup>
+
+</Project>
